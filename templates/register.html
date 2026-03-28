@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ro'yxatdan o'tish | MedApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root { --primary:#0a6cff; --primary-dark:#0052d4; --primary-light:#e8f1ff; --accent:#00d4aa; --bg:#f4f7fb; --surface:#fff; --border:#e2e8f4; --text:#0d1b3e; --text-muted:#8492a6; }
+        *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+        body { font-family:'DM Sans',sans-serif; background:var(--bg); min-height:100vh; display:flex; align-items:stretch; }
+        .auth-left { flex:1; background:linear-gradient(150deg,#0a6cff 0%,#0052d4 40%,#00d4aa 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px 40px; position:relative; overflow:hidden; }
+        .auth-left-content { position:relative; text-align:center; color:white; }
+        .auth-logo { width:72px; height:72px; background:rgba(255,255,255,.15); border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:32px; margin:0 auto 24px; backdrop-filter:blur(10px); }
+        .auth-left h1 { font-family:'Playfair Display',serif; font-size:36px; font-weight:700; margin-bottom:14px; }
+        .auth-left p { font-size:16px; opacity:.8; line-height:1.6; max-width:320px; }
+        .steps { margin-top:36px; display:flex; flex-direction:column; gap:12px; }
+        .step { display:flex; align-items:center; gap:12px; background:rgba(255,255,255,.1); padding:12px 18px; border-radius:12px; text-align:left; }
+        .step-num { width:28px; height:28px; background:var(--accent); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex-shrink:0; }
+        .step span { font-size:14px; }
+        .auth-right { width:520px; display:flex; align-items:center; justify-content:center; padding:40px; background:var(--surface); overflow-y:auto; }
+        .auth-form-wrap { width:100%; max-width:400px; }
+        .auth-header { margin-bottom:28px; }
+        .auth-header h2 { font-size:26px; font-weight:700; margin-bottom:6px; }
+        .auth-header p { color:var(--text-muted); font-size:14px; }
+        .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+        .form-group { margin-bottom:16px; }
+        .form-label { display:block; font-size:13px; font-weight:500; margin-bottom:6px; }
+        .form-input-wrap { position:relative; }
+        .form-input-wrap i { position:absolute; left:13px; top:50%; transform:translateY(-50%); color:var(--text-muted); font-size:15px; }
+        .form-control { width:100%; padding:11px 14px 11px 40px; border:1.5px solid var(--border); border-radius:10px; font-size:14px; font-family:inherit; color:var(--text); background:var(--surface); outline:none; transition:border-color .2s,box-shadow .2s; }
+        .form-control:focus { border-color:var(--primary); box-shadow:0 0 0 3px rgba(10,108,255,.1); }
+        .password-strength { height:4px; border-radius:4px; margin-top:6px; transition:width .3s,background .3s; background:var(--border); width:100%; overflow:hidden; }
+        .strength-bar { height:100%; border-radius:4px; transition:width .3s,background .3s; width:0%; }
+        .terms { display:flex; align-items:flex-start; gap:8px; margin-bottom:22px; }
+        .terms input { width:16px; height:16px; margin-top:2px; accent-color:var(--primary); flex-shrink:0; }
+        .terms label { font-size:13px; color:var(--text-muted); }
+        .btn-auth { width:100%; padding:12px; background:var(--primary); color:white; border:none; border-radius:10px; font-size:15px; font-weight:600; font-family:inherit; cursor:pointer; transition:all .2s; }
+        .btn-auth:hover { background:var(--primary-dark); box-shadow:0 6px 20px rgba(10,108,255,.35); transform:translateY(-1px); }
+        .auth-footer { text-align:center; margin-top:20px; font-size:13px; color:var(--text-muted); }
+        .auth-footer a { color:var(--primary); font-weight:500; text-decoration:none; }
+        .alert { display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:10px; margin-bottom:16px; font-size:13px; font-weight:500; }
+        .alert-danger { background:#fff0f1; color:#c0392b; border:1px solid #fdc0c4; }
+        .alert-success { background:#e8fdf4; color:#1a7a4c; border:1px solid #b0f0d4; }
+        @media (max-width:900px) { .auth-left { display:none; } .auth-right { width:100%; } }
+        @media (max-width:480px) { .form-row { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+<div class="auth-left">
+    <div class="auth-left-content">
+        <div class="auth-logo"><i class="fa fa-user-plus"></i></div>
+        <h1>Xush kelibsiz!</h1>
+        <p>MedApp bilan sog'ligingizni nazorat qiling. Ro'yxatdan o'ting va boshlang.</p>
+        <div class="steps">
+            <div class="step"><div class="step-num">1</div><span>Ro'yxatdan o'ting</span></div>
+            <div class="step"><div class="step-num">2</div><span>Shifokor tanlang</span></div>
+            <div class="step"><div class="step-num">3</div><span>Navbat oling</span></div>
+        </div>
+    </div>
+</div>
+<div class="auth-right">
+    <div class="auth-form-wrap">
+        <div class="auth-header">
+            <h2>Hisob yaratish</h2>
+            <p>Barcha maydonlarni to'ldiring</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+            <i class="fa {% if category=='success'%}fa-check-circle{% else %}fa-exclamation-circle{% endif %}"></i> {{ message }}
+        </div>
+        {% endfor %}{% endif %}{% endwith %}
+
+        <form method="POST" action="{{ url_for('register') }}">
+            <div class="form-group">
+                <label class="form-label">To'liq ism</label>
+                <div class="form-input-wrap">
+                    <i class="fa fa-user"></i>
+                    <input type="text" name="full_name" class="form-control" placeholder="Ismingiz Familiyangiz" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email manzil</label>
+                <div class="form-input-wrap">
+                    <i class="fa fa-envelope"></i>
+                    <input type="email" name="email" class="form-control" placeholder="email@misol.uz" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Parol</label>
+                    <div class="form-input-wrap">
+                        <i class="fa fa-lock"></i>
+                        <input type="password" name="password" id="password" class="form-control" placeholder="••••••" required oninput="checkStrength(this.value)">
+                    </div>
+                    <div class="password-strength"><div class="strength-bar" id="strengthBar"></div></div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tasdiqlash</label>
+                    <div class="form-input-wrap">
+                        <i class="fa fa-lock"></i>
+                        <input type="password" name="confirm_password" class="form-control" placeholder="••••••" required>
+                    </div>
+                </div>
+            </div>
+            <div class="terms">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">Men <a href="#" style="color:var(--primary)">foydalanish shartlari</a> va <a href="#" style="color:var(--primary)">maxfiylik siyosati</a> bilan tanishib, roziman.</label>
+            </div>
+            <button type="submit" class="btn-auth"><i class="fa fa-user-plus"></i> Ro'yxatdan o'tish</button>
+        </form>
+        <div class="auth-footer">Hisobingiz bormi? <a href="{{ url_for('login') }}">Kirish</a></div>
+    </div>
+</div>
+<script>
+function checkStrength(pw) {
+    const bar = document.getElementById('strengthBar');
+    let score = 0;
+    if (pw.length >= 6) score++;
+    if (pw.length >= 10) score++;
+    if (/[A-Z]/.test(pw)) score++;
+    if (/[0-9]/.test(pw)) score++;
+    if (/[^a-zA-Z0-9]/.test(pw)) score++;
+    const colors = ['#ff4757','#ffa502','#ffdd57','#2ed573','#00d4aa'];
+    const widths = ['20%','40%','60%','80%','100%'];
+    bar.style.width = score > 0 ? widths[score-1] : '0%';
+    bar.style.background = score > 0 ? colors[score-1] : 'transparent';
+}
+</script>
+</body>
+</html>

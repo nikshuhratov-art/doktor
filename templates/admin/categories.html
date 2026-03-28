@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Kategoriyalar{% endblock %}
+{% block page_title %}Kategoriyalar{% endblock %}
+{% block page_subtitle %}Tibbiy mutaxassisliklar{% endblock %}
+{% block content %}
+<div style="display:grid;grid-template-columns:1fr 360px;gap:20px;">
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title"><i class="fa fa-tags" style="color:var(--primary)"></i> Kategoriyalar ({{ categories|length }})</span>
+        </div>
+        <div class="card-body" style="padding:0;">
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>#</th><th>Nomi</th><th>Tavsif</th><th>Shifokorlar</th></tr></thead>
+                    <tbody>
+                        {% for cat in categories %}
+                        <tr>
+                            <td style="color:var(--text-muted);font-size:12px;">{{ cat.id }}</td>
+                            <td style="font-weight:500;">{{ cat.name }}</td>
+                            <td style="font-size:13px;color:var(--text-muted);">{{ cat.discription or '—' }}</td>
+                            <td>
+                                <span style="background:var(--primary-light);color:var(--primary);padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600;">{{ cat.doctor_count }}</span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="height:fit-content;">
+        <div class="card-header"><span class="card-title"><i class="fa fa-plus-circle" style="color:var(--accent)"></i> Yangi kategoriya</span></div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('admin_add_category') }}">
+                <div class="form-group">
+                    <label class="form-label">Nomi *</label>
+                    <input type="text" name="name" class="form-control" placeholder="Kardiologiya" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tavsif</label>
+                    <textarea name="discription" class="form-control" rows="3" placeholder="Qisqa tavsif..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;"><i class="fa fa-plus"></i> Qo'shish</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block title %}Profil{% endblock %}
+{% block page_title %}Mening profilim{% endblock %}
+{% block page_subtitle %}Shaxsiy ma'lumotlar{% endblock %}
+{% block content %}
+<div style="display:grid;grid-template-columns:280px 1fr;gap:24px;">
+    <div>
+        <div class="card">
+            <div class="card-body" style="text-align:center;">
+                <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:30px;font-weight:700;margin:0 auto 16px;">{{ user.full_name[0] }}</div>
+                <div style="font-size:18px;font-weight:700;margin-bottom:4px;">{{ user.full_name }}</div>
+                <div style="margin-bottom:8px;">
+                    <span class="badge badge-{{ user.role }}">
+                        {% if user.role=='admin' %}<i class="fa fa-shield-alt"></i> Admin{% elif user.role=='doctor' %}<i class="fa fa-stethoscope"></i> Shifokor{% else %}<i class="fa fa-user"></i> Foydalanuvchi{% endif %}
+                    </span>
+                </div>
+                <div style="font-size:13px;color:var(--text-muted);">{{ user.email }}</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:6px;">Qo'shilgan: {{ user.created_at[:10] if user.created_at else '—' }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="card" style="margin-bottom:16px;">
+            <div class="card-header"><span class="card-title"><i class="fa fa-id-card" style="color:var(--primary)"></i> Asosiy ma'lumotlar</span></div>
+            <div class="card-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                    <div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">To'liq ism</div>
+                        <div style="font-size:15px;font-weight:500;">{{ user.full_name }}</div>
+                    </div>
+                    <div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Email</div>
+                        <div style="font-size:15px;font-weight:500;">{{ user.email }}</div>
+                    </div>
+                    <div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Rol</div>
+                        <div style="font-size:15px;font-weight:500;text-transform:capitalize;">{{ user.role }}</div>
+                    </div>
+                    <div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">A'zo bo'lgan sana</div>
+                        <div style="font-size:15px;font-weight:500;">{{ user.created_at[:10] if user.created_at else '—' }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if dp %}
+        <div class="card">
+            <div class="card-header"><span class="card-title"><i class="fa fa-stethoscope" style="color:var(--accent)"></i> Shifokor ma'lumotlari</span></div>
+            <div class="card-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+                    <div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Mutaxassislik</div>
+                        <div style="font-size:15px;font-weight:500;">{{ dp.category_name or '—' }}</div>
+                    </div>
+                    <div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Telefon</div>
+                        <div style="font-size:15px;font-weight:500;">{{ dp.phone_number or '—' }}</div>
+                    </div>
+                    <div>
+                        <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Tajriba</div>
+                        <div style="font-size:15px;font-weight:500;">{{ dp.experience_year or 0 }} yil</div>
+                    </div>
+                </div>
+                {% if dp.bio %}
+                <div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">Bio</div>
+                    <p style="font-size:14px;line-height:1.6;color:var(--text);">{{ dp.bio }}</p>
+                </div>
+                {% endif %}
+
+                {% if schedules %}
+                <div style="margin-top:16px;">
+                    <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Ish jadvali</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                        {% for s in schedules %}
+                        <span style="background:var(--accent-light);color:#00856b;padding:5px 12px;border-radius:20px;font-size:12px;">{{ s.day_of_week }}: {{ s.start_time }}–{{ s.end_time }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

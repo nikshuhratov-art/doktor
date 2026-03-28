@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Salom, {{ session.get('full_name','') }}!{% endblock %}
+{% block page_subtitle %}Bugun qanday yordam bera olaman?{% endblock %}
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue"><i class="fa fa-calendar-check"></i></div>
+        <div>
+            <div class="stat-number">{{ appointments|length }}</div>
+            <div class="stat-label">Uchrashuvlarim</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green"><i class="fa fa-user-md"></i></div>
+        <div>
+            <div class="stat-number">{{ doctors_count }}</div>
+            <div class="stat-label">Mavjud shifokorlar</div>
+        </div>
+    </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title"><i class="fa fa-calendar" style="color:var(--primary)"></i> Uchrashuvlarim</span>
+            <a href="{{ url_for('appointments') }}" class="btn btn-outline btn-sm">Barchasi</a>
+        </div>
+        <div class="card-body" style="padding:0;">
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Shifokor</th><th>Kategoriya</th><th>Vaqt</th><th>Status</th></tr></thead>
+                    <tbody>
+                        {% for a in appointments %}
+                        <tr>
+                            <td style="font-weight:500;">{{ a.doctor_name }}</td>
+                            <td><span style="font-size:12px;color:var(--text-muted);">{{ a.category or '—' }}</span></td>
+                            <td style="font-size:12px;color:var(--text-muted);">{{ a.time }}</td>
+                            <td><span class="badge badge-{{ a.status }}">{% if a.status=='pending' %}Kutmoqda{% elif a.status=='confirmed' %}Tasdiqlangan{% elif a.status=='cancelled' %}Bekor{% else %}Bajarildi{% endif %}</span></td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:24px;">Hali uchrashuv yo'q</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><span class="card-title"><i class="fa fa-bolt" style="color:var(--warning)"></i> Tezkor amallar</span></div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+            <a href="{{ url_for('doctors') }}" class="btn btn-primary"><i class="fa fa-search"></i> Shifokor topish</a>
+            <a href="{{ url_for('appointments') }}" class="btn btn-outline"><i class="fa fa-calendar"></i> Uchrashuvlar</a>
+            <a href="{{ url_for('profile') }}" class="btn btn-outline"><i class="fa fa-user"></i> Profilim</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

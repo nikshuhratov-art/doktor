@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Navbat olish{% endblock %}
+{% block page_title %}Navbat olish{% endblock %}
+{% block page_subtitle %}{{ doctor.full_name }} bilan uchrashuv{% endblock %}
+{% block content %}
+<div style="max-width:560px;">
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title"><i class="fa fa-calendar-plus" style="color:var(--primary)"></i> Uchrashuv band qilish</span>
+        </div>
+        <div class="card-body">
+            <div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--surface2);border-radius:10px;margin-bottom:22px;">
+                <div style="width:52px;height:52px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:20px;font-weight:700;flex-shrink:0;">{{ doctor.full_name[0] }}</div>
+                <div>
+                    <div style="font-weight:600;font-size:15px;">{{ doctor.full_name }}</div>
+                    <div style="font-size:13px;color:var(--primary);">{{ doctor.category_name or 'Umumiy' }}</div>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('book_appointment', doctor_id=doctor.id) }}">
+                <div class="form-group">
+                    <label class="form-label">Uchrashuv sanasi va vaqti</label>
+                    <input type="datetime-local" name="appointment_time" class="form-control" required style="padding-left:14px;">
+                </div>
+
+                {% if schedules %}
+                <div style="margin-bottom:20px;">
+                    <div style="font-size:13px;font-weight:500;margin-bottom:8px;color:var(--text-muted);">Mavjud vaqtlar:</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                        {% for s in schedules %}
+                        <span style="background:var(--accent-light);color:#00856b;padding:5px 12px;border-radius:20px;font-size:12px;">
+                            {{ s.day_of_week }}: {{ s.start_time }}–{{ s.end_time }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div style="display:flex;gap:10px;">
+                    <a href="{{ url_for('doctor_detail', doctor_id=doctor.id) }}" class="btn btn-outline" style="flex:1;justify-content:center;">Orqaga</a>
+                    <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center;"><i class="fa fa-check"></i> Band qilish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Shifokor qo'shish{% endblock %}
+{% block page_title %}Yangi shifokor qo'shish{% endblock %}
+{% block page_subtitle %}Shifokor ma'lumotlarini kiriting{% endblock %}
+{% block content %}
+<div style="max-width:640px;">
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title"><i class="fa fa-user-plus" style="color:var(--primary)"></i> Shifokor qo'shish</span>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('admin_add_doctor') }}">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div class="form-group" style="grid-column:1/-1;">
+                        <label class="form-label">To'liq ism *</label>
+                        <input type="text" name="full_name" class="form-control" placeholder="Dr. Ism Familiya" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input type="email" name="email" class="form-control" placeholder="shifokor@medapp.uz" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Parol</label>
+                        <input type="password" name="password" class="form-control" placeholder="doctor123 (default)">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mutaxassislik *</label>
+                        <select name="category_id" class="form-control">
+                            <option value="">Kategoriya tanlang</option>
+                            {% for cat in categories %}
+                            <option value="{{ cat.id }}">{{ cat.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Telefon</label>
+                        <input type="text" name="phone_number" class="form-control" placeholder="+998901234567">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tajriba (yil)</label>
+                        <input type="number" name="experience_year" class="form-control" placeholder="10" min="0">
+                    </div>
+                    <div class="form-group" style="grid-column:1/-1;">
+                        <label class="form-label">Tavsif</label>
+                        <textarea name="description" class="form-control" placeholder="Qisqa tavsif..."></textarea>
+                    </div>
+                    <div class="form-group" style="grid-column:1/-1;">
+                        <label class="form-label">Bio</label>
+                        <textarea name="bio" class="form-control" rows="4" placeholder="Shifokor haqida batafsil ma'lumot..."></textarea>
+                    </div>
+                </div>
+                <div style="display:flex;gap:10px;margin-top:6px;">
+                    <a href="{{ url_for('doctors') }}" class="btn btn-outline" style="flex:1;justify-content:center;">Bekor</a>
+                    <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center;"><i class="fa fa-plus"></i> Qo'shish</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Shifokorlar{% endblock %}
+{% block page_title %}Shifokorlar{% endblock %}
+{% block page_subtitle %}Mutaxassis shifokorlarni toping{% endblock %}
+{% block content %}
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:16px;flex-wrap:wrap;">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="{{ url_for('doctors') }}" class="btn {% if not request.args.get('cat') %}btn-primary{% else %}btn-outline{% endif %} btn-sm">Barchasi</a>
+        {% for cat in categories %}
+        <a href="{{ url_for('doctors') }}?cat={{ cat.id }}" class="btn {% if request.args.get('cat')|int == cat.id %}btn-primary{% else %}btn-outline{% endif %} btn-sm">{{ cat.name }}</a>
+        {% endfor %}
+    </div>
+    {% if session.get('role') == 'admin' %}
+    <a href="{{ url_for('admin_add_doctor') }}" class="btn btn-primary btn-sm"><i class="fa fa-plus"></i> Shifokor qo'shish</a>
+    {% endif %}
+</div>
+
+<div class="doctor-grid">
+    {% for doc in doctors %}
+    {% if not request.args.get('cat') or request.args.get('cat')|int == doc.category_id %}
+    <div class="doctor-card">
+        <div class="doctor-avatar">{{ doc.full_name[0] }}</div>
+        <div class="doctor-name">{{ doc.full_name }}</div>
+        <div class="doctor-spec">{{ doc.category_name or 'Umumiy' }}</div>
+        <div class="doctor-meta"><i class="fa fa-briefcase"></i> {{ doc.experience_year or 0 }} yil tajriba</div>
+        <div class="doctor-meta"><i class="fa fa-phone"></i> {{ doc.phone_number or '—' }}</div>
+        <div style="display:flex;gap:8px;margin-top:14px;">
+            <a href="{{ url_for('doctor_detail', doctor_id=doc.id) }}" class="btn btn-outline btn-sm" style="flex:1;justify-content:center;">Batafsil</a>
+            {% if session.get('role') == 'user' %}
+            <a href="{{ url_for('book_appointment', doctor_id=doc.id) }}" class="btn btn-primary btn-sm" style="flex:1;justify-content:center;"><i class="fa fa-calendar-plus"></i> Band</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endif %}
+    {% else %}
+    <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted);">
+        <i class="fa fa-user-md" style="font-size:40px;margin-bottom:12px;display:block;"></i>
+        Shifokorlar topilmadi
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

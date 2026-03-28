@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Shifokor Dashboard{% endblock %}
+{% block page_title %}Mening Kabinetim{% endblock %}
+{% block page_subtitle %}Shifokor boshqaruv paneli{% endblock %}
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon orange"><i class="fa fa-calendar-check"></i></div>
+        <div>
+            <div class="stat-number">{{ stats.get('appointments', 0) }}</div>
+            <div class="stat-label">Jami uchrashuvlar</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon red"><i class="fa fa-hourglass-half"></i></div>
+        <div>
+            <div class="stat-number">{{ stats.get('pending', 0) }}</div>
+            <div class="stat-label">Kutilayotgan</div>
+        </div>
+    </div>
+</div>
+
+{% if dp %}
+<div style="display:grid;grid-template-columns:300px 1fr;gap:20px;">
+    <div class="card">
+        <div class="card-body" style="text-align:center;">
+            <div style="width:80px;height:80px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:30px;font-weight:700;margin:0 auto 16px;">{{ dp.full_name[0] }}</div>
+            <div style="font-size:18px;font-weight:700;margin-bottom:4px;">{{ dp.full_name }}</div>
+            <div style="background:var(--primary-light);color:var(--primary);padding:4px 12px;border-radius:20px;font-size:12px;display:inline-block;margin-bottom:14px;">{{ dp.category_name or 'Kategoriyasiz' }}</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:6px;"><i class="fa fa-phone"></i> {{ dp.phone_number or '—' }}</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px;"><i class="fa fa-briefcase"></i> {{ dp.experience_year or 0 }} yil tajriba</div>
+            <a href="{{ url_for('profile') }}" class="btn btn-outline" style="width:100%;">Profilni tahrirlash</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title"><i class="fa fa-calendar" style="color:var(--primary)"></i> Uchrashuvlar</span>
+            <a href="{{ url_for('appointments') }}" class="btn btn-outline btn-sm">Barchasi</a>
+        </div>
+        <div class="card-body" style="padding:0;">
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Bemor</th><th>Vaqt</th><th>Status</th><th>Amal</th></tr></thead>
+                    <tbody>
+                        {% for a in upcoming %}
+                        <tr>
+                            <td>
+                                <div style="display:flex;align-items:center;gap:10px;">
+                                    <div style="width:32px;height:32px;background:var(--primary-light);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:700;font-size:13px;">{{ a.patient_name[0] }}</div>
+                                    {{ a.patient_name }}
+                                </div>
+                            </td>
+                            <td style="font-size:13px;color:var(--text-muted);">{{ a.time }}</td>
+                            <td><span class="badge badge-{{ a.status }}">{% if a.status=='pending' %}Kutmoqda{% elif a.status=='confirmed' %}Tasdiqlangan{% elif a.status=='cancelled' %}Bekor{% else %}Bajarildi{% endif %}</span></td>
+                            <td>
+                                <form method="POST" action="{{ url_for('update_appointment', appt_id=a.id) }}" style="display:inline-flex;gap:4px;">
+                                    <select name="status" style="padding:4px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:inherit;outline:none;">
+                                        <option value="confirmed">Tasdiqlash</option>
+                                        <option value="cancelled">Bekor</option>
+                                        <option value="completed">Bajarildi</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-primary btn-sm">✓</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:24px;">Uchrashuvlar yo'q</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="card"><div class="card-body" style="text-align:center;padding:40px;"><i class="fa fa-exclamation-triangle" style="font-size:40px;color:var(--warning);margin-bottom:14px;display:block;"></i><p>Shifokor profili yaratilmagan. Admin bilan bog'laning.</p></div></div>
+{% endif %}
+{% endblock %}

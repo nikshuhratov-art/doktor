@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish | MedApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a6cff;
+            --primary-dark: #0052d4;
+            --primary-light: #e8f1ff;
+            --accent: #00d4aa;
+            --bg: #f4f7fb;
+            --surface: #ffffff;
+            --border: #e2e8f4;
+            --text: #0d1b3e;
+            --text-muted: #8492a6;
+            --danger: #ff4757;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: stretch;
+        }
+        .auth-left {
+            flex: 1;
+            background: linear-gradient(150deg, #0a6cff 0%, #0052d4 40%, #00d4aa 100%);
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 60px 40px;
+            position: relative; overflow: hidden;
+        }
+        .auth-left::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='40' cy='40' r='40'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .auth-left-content { position: relative; text-align: center; color: white; }
+        .auth-logo {
+            width: 72px; height: 72px;
+            background: rgba(255,255,255,.15);
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px; margin: 0 auto 24px;
+            backdrop-filter: blur(10px);
+        }
+        .auth-left h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .auth-left p { font-size: 16px; opacity: .8; line-height: 1.6; max-width: 320px; }
+        .auth-features { margin-top: 40px; display: flex; flex-direction: column; gap: 14px; }
+        .auth-feature {
+            display: flex; align-items: center; gap: 12px;
+            background: rgba(255,255,255,.1);
+            padding: 12px 18px; border-radius: 12px;
+            text-align: left;
+        }
+        .auth-feature i { font-size: 18px; color: var(--accent); }
+        .auth-feature span { font-size: 14px; }
+
+        .auth-right {
+            width: 480px;
+            display: flex; align-items: center; justify-content: center;
+            padding: 40px;
+            background: var(--surface);
+        }
+        .auth-form-wrap { width: 100%; max-width: 380px; }
+        .auth-header { margin-bottom: 32px; }
+        .auth-header h2 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+        .auth-header p { color: var(--text-muted); font-size: 14px; }
+        .demo-accounts {
+            background: var(--primary-light);
+            border: 1px solid #c8deff;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 24px;
+        }
+        .demo-title { font-size: 12px; font-weight: 600; color: var(--primary); margin-bottom: 8px; }
+        .demo-item { font-size: 12px; color: var(--text-muted); margin-bottom: 3px; }
+        .demo-item strong { color: var(--text); }
+        .form-group { margin-bottom: 18px; }
+        .form-label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+        .form-input-wrap { position: relative; }
+        .form-input-wrap i {
+            position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); font-size: 15px;
+        }
+        .form-control {
+            width: 100%; padding: 11px 14px 11px 40px;
+            border: 1.5px solid var(--border); border-radius: 10px;
+            font-size: 14px; font-family: inherit;
+            color: var(--text); background: var(--surface);
+            outline: none; transition: border-color .2s, box-shadow .2s;
+        }
+        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(10,108,255,.1); }
+        .form-check { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+        .form-check input { width: 16px; height: 16px; accent-color: var(--primary); }
+        .form-check label { font-size: 13px; color: var(--text-muted); }
+        .btn-auth {
+            width: 100%; padding: 12px;
+            background: var(--primary); color: white;
+            border: none; border-radius: 10px;
+            font-size: 15px; font-weight: 600; font-family: inherit;
+            cursor: pointer; transition: all .2s;
+        }
+        .btn-auth:hover { background: var(--primary-dark); box-shadow: 0 6px 20px rgba(10,108,255,.35); transform: translateY(-1px); }
+        .auth-footer { text-align: center; margin-top: 24px; font-size: 13px; color: var(--text-muted); }
+        .auth-footer a { color: var(--primary); font-weight: 500; text-decoration: none; }
+        .alert {
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 14px; border-radius: 10px;
+            margin-bottom: 16px; font-size: 13px; font-weight: 500;
+        }
+        .alert-danger { background: #fff0f1; color: #c0392b; border: 1px solid #fdc0c4; }
+        .alert-success { background: #e8fdf4; color: #1a7a4c; border: 1px solid #b0f0d4; }
+        .alert-info { background: var(--primary-light); color: var(--primary-dark); border: 1px solid #b8d4ff; }
+        @media (max-width: 900px) {
+            .auth-left { display: none; }
+            .auth-right { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="auth-left">
+    <div class="auth-left-content">
+        <div class="auth-logo"><i class="fa fa-heartbeat"></i></div>
+        <h1>MedApp</h1>
+        <p>Sog'lig'ingizni bizga ishoning. Online shifokor bilan uchrashish, maslahat olish.</p>
+        <div class="auth-features">
+            <div class="auth-feature"><i class="fa fa-user-md"></i><span>Mutaxassis shifokorlar</span></div>
+            <div class="auth-feature"><i class="fa fa-calendar-check"></i><span>Online navbat olish</span></div>
+            <div class="auth-feature"><i class="fa fa-shield-alt"></i><span>Xavfsiz va ishonchli</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="auth-right">
+    <div class="auth-form-wrap">
+        <div class="auth-header">
+            <h2>Tizimga kirish</h2>
+            <p>Hisobingizga kiring yoki ro'yxatdan o'ting</p>
+        </div>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                <i class="fa {% if category == 'success' %}fa-check-circle{% elif category == 'danger' %}fa-exclamation-circle{% else %}fa-info-circle{% endif %}"></i>
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <div class="demo-accounts">
+            <div class="demo-title"><i class="fa fa-info-circle"></i> Demo hisoblar</div>
+            <div class="demo-item"><strong>Admin:</strong> admin@medapp.uz / admin123</div>
+            <div class="demo-item"><strong>Shifokor:</strong> doctor@medapp.uz / doctor123</div>
+        </div>
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <div class="form-group">
+                <label class="form-label">Email manzil</label>
+                <div class="form-input-wrap">
+                    <i class="fa fa-envelope"></i>
+                    <input type="email" name="email" class="form-control" placeholder="email@misol.uz" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Parol</label>
+                <div class="form-input-wrap">
+                    <i class="fa fa-lock"></i>
+                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+            </div>
+            <div class="form-check">
+                <input type="checkbox" id="remember">
+                <label for="remember">Meni eslab qol</label>
+            </div>
+            <button type="submit" class="btn-auth"><i class="fa fa-sign-in-alt"></i> Kirish</button>
+        </form>
+
+        <div class="auth-footer">
+            Hisobingiz yo'qmi? <a href="{{ url_for('register') }}">Ro'yxatdan o'ting</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
