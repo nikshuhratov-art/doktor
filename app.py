@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, session, flash
+from flask import Flask, render_template, request, redirect, url_for, session, flash, send_from_directory
 from functools import wraps
 import sqlite3
 import hashlib
@@ -8,6 +8,14 @@ from datetime import datetime
 app = Flask(__name__)
 app.secret_key = 'medapp_secret_key_2024'
 
+@app.route('/sitemap.xml')
+def sitemap():
+    return send_from_directory('.', 'sitemap.xml')
+
+
+@app.route('/robots.txt')
+def robots():
+    return send_from_directory('.', 'robots.txt')
 DB_PATH = 'medapp.db'
 
 # ─── DATABASE ───────────────────────────────────────────────────────────────
