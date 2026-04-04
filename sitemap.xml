@@ -1,25 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
   <url>
-    <loc>https://doctoraybolit0770.pythonanywhere.com/</loc>
-    <lastmod>2026-03-31</lastmod>
+    <loc>https://doccom.pythonanywhere.com/</loc>
+    <lastmod>2026-04-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
-
   <url>
-    <loc>https://doctoraybolit0770.pythonanywhere.com/about/</loc>
-    <lastmod>2026-03-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://doccom.pythonanywhere.com/doctors</loc>
+    <lastmod>2026-04-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
   </url>
-
   <url>
-    <loc>https://doctoraybolit0770.pythonanywhere.com/contact/</loc>
-    <lastmod>2026-03-31</lastmod>
+    <loc>https://doccom.pythonanywhere.com/login</loc>
+    <lastmod>2026-04-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
-
+  <url>
+    <loc>https://doccom.pythonanywhere.com/register</loc>
+    <lastmod>2026-04-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>

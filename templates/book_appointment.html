@@ -1,7 +1,6 @@
 {% extends 'base.html' %}
-{% block title %}Navbat olish{% endblock %}
 {% block page_title %}Navbat olish{% endblock %}
-{% block page_subtitle %}{{ doctor.full_name }} bilan uchrashuv{% endblock %}
+{% block page_subtitle %}{{ doctor.full_name }} bilan uchrashuvni band qiling{% endblock %}
 {% block content %}
 <div style="max-width:560px;">
     <div class="card">
@@ -20,7 +19,7 @@
             <form method="POST" action="{{ url_for('book_appointment', doctor_id=doctor.id) }}">
                 <div class="form-group">
                     <label class="form-label">Uchrashuv sanasi va vaqti</label>
-                    <input type="datetime-local" name="appointment_time" class="form-control" required style="padding-left:14px;">
+                    <input type="datetime-local" name="appointment_time" class="form-control" required>
                 </div>
 
                 {% if schedules %}
@@ -29,7 +28,7 @@
                     <div style="display:flex;flex-wrap:wrap;gap:8px;">
                         {% for s in schedules %}
                         <span style="background:var(--accent-light);color:#00856b;padding:5px 12px;border-radius:20px;font-size:12px;">
-                            {{ s.day_of_week }}: {{ s.start_time }}–{{ s.end_time }}
+                            {{ s.day_of_week }}: {{ s.start_time }} - {{ s.end_time }}
                         </span>
                         {% endfor %}
                     </div>

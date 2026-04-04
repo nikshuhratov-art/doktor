@@ -1,0 +1,92 @@
+{% extends 'auth_base.html' %}
+{% block content %}
+<section class="auth-card" style="overflow:hidden;">
+    <div style="padding:56px 48px; background:linear-gradient(135deg, rgba(10,108,255,.96), rgba(0,212,170,.88)); color:white; position:relative;">
+        <div style="position:absolute; inset:0; background:radial-gradient(circle at top right, rgba(255,255,255,.22), transparent 24%), radial-gradient(circle at bottom left, rgba(255,255,255,.14), transparent 28%);"></div>
+        <div style="position:relative; z-index:1; display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center;">
+            <div>
+                <div style="display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; background:rgba(255,255,255,.14); margin-bottom:18px; font-size:13px; font-weight:600;">
+                    <i class="fa fa-stethoscope"></i> Doctor appointment Uzbekistan
+                </div>
+                <h1 style="font-family:'Playfair Display',serif; font-size:clamp(38px,5vw,60px); line-height:1.04; margin-bottom:18px;">
+                    doccom bilan shifokor qabuli uchun online navbat oling
+                </h1>
+                <p style="max-width:680px; font-size:17px; line-height:1.8; opacity:.95; margin-bottom:24px;">
+                    doccom O'zbekistonda doctor search, doctor detail va online doctor booking xizmatlarini birlashtirgan tezkor appointment booking system hisoblanadi.
+                </p>
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                    <a href="{{ url_for('doctors') }}" class="nav-button" style="background:white; color:#0a6cff;">Shifokorlarni ko'rish</a>
+                    <a href="{{ url_for('register') }}" class="nav-button" style="background:rgba(13,27,62,.18); border:1px solid rgba(255,255,255,.24);">Bepul boshlash</a>
+                </div>
+            </div>
+            <div style="display:grid; gap:14px;">
+                <div style="background:rgba(255,255,255,.12); padding:18px; border-radius:20px;">
+                    <div style="font-size:13px; opacity:.8; margin-bottom:8px;">Faol mutaxassislar</div>
+                    <div style="font-size:34px; font-weight:700;">{{ total_doctors }}</div>
+                </div>
+                <div style="background:rgba(255,255,255,.12); padding:18px; border-radius:20px;">
+                    <div style="font-size:13px; opacity:.8; margin-bottom:8px;">Tibbiy yo'nalishlar</div>
+                    <div style="font-size:34px; font-weight:700;">{{ total_categories }}</div>
+                </div>
+                <div style="background:rgba(255,255,255,.12); padding:18px; border-radius:20px;">
+                    <div style="font-size:13px; opacity:.8; margin-bottom:8px;">Yaratilgan navbatlar</div>
+                    <div style="font-size:34px; font-weight:700;">{{ total_appointments }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="padding:40px 48px;">
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-bottom:34px;">
+            <div style="background:#f7fbff; border:1px solid #d9e7fb; border-radius:18px; padding:20px;">
+                <div style="font-size:30px; color:#0a6cff; margin-bottom:12px;"><i class="fa fa-search"></i></div>
+                <h3 style="margin-bottom:8px;">Doctor search</h3>
+                <p style="color:#65738a; line-height:1.7;">Kategoriya va mutaxassislik bo'yicha mos shifokorni tez toping.</p>
+            </div>
+            <div style="background:#f7fbff; border:1px solid #d9e7fb; border-radius:18px; padding:20px;">
+                <div style="font-size:30px; color:#0a6cff; margin-bottom:12px;"><i class="fa fa-calendar-check"></i></div>
+                <h3 style="margin-bottom:8px;">Online booking</h3>
+                <p style="color:#65738a; line-height:1.7;">Bir necha bosqichda doctor appointment uzbekistan jarayonini yakunlang.</p>
+            </div>
+            <div style="background:#f7fbff; border:1px solid #d9e7fb; border-radius:18px; padding:20px;">
+                <div style="font-size:30px; color:#0a6cff; margin-bottom:12px;"><i class="fa fa-user-shield"></i></div>
+                <h3 style="margin-bottom:8px;">Oddiy ro'yxatdan o'tish</h3>
+                <p style="color:#65738a; line-height:1.7;">Ism va familiya bilan tez ro'yxatdan o'ting va foydalanuvchi sifatida bookinglarni boshqaring.</p>
+            </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:18px;">
+            <div>
+                <h2 style="font-size:28px; margin-bottom:6px;">Tavsiya etilgan shifokorlar</h2>
+                <p style="color:#65738a;">Doctor detail sahifalari Google index va ijtimoiy preview uchun tayyorlangan.</p>
+            </div>
+            <a href="{{ url_for('doctors') }}" class="nav-button">Barcha shifokorlar</a>
+        </div>
+        <div class="doctor-grid" style="margin-bottom:36px;">
+            {% for doc in doctors %}
+            <article class="doctor-card">
+                <div class="doctor-avatar">{{ doc.full_name[0] }}</div>
+                <div class="doctor-name">{{ doc.full_name }}</div>
+                <div class="doctor-spec">{{ doc.category_name or 'Umumiy shifokor' }}</div>
+                <div class="doctor-meta"><i class="fa fa-briefcase"></i> {{ doc.experience_year or 0 }} yil tajriba</div>
+                <div class="doctor-meta"><i class="fa fa-phone"></i> {{ doc.phone_number or 'Telefon mavjud emas' }}</div>
+                <div style="display:flex; gap:8px; margin-top:14px;">
+                    <a href="{{ url_for('doctor_detail', doctor_id=doc.id) }}" class="nav-button" style="flex:1; text-align:center;">Profil</a>
+                    <a href="{{ url_for('login') }}" class="nav-link" style="flex:1; text-align:center; border:1px solid #cfe0ff; padding:11px 14px; border-radius:12px;">Navbat olish</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <section style="background:#fcfdff; border:1px solid #e1e9f5; border-radius:24px; padding:28px;">
+            <h2 style="font-size:30px; margin-bottom:16px;">doccom haqida SEO matn</h2>
+            <div style="font-size:16px; line-height:1.9; color:#425168;">
+                <p style="margin-bottom:14px;">doccom O'zbekistondagi foydalanuvchilar uchun yaratilgan zamonaviy doctor appointment Uzbekistan platformasi bo'lib, shifokor qabuli jarayonini soddalashtiradi. Ushbu tibbiy yozilish sayti orqali foydalanuvchi kerakli mutaxassisni topadi, doctor detail sahifasida tajriba va yo'nalishini ko'radi hamda online doctor booking uz jarayonini bir necha bosqichda yakunlaydi. Platforma tez ishlashi, oddiy interfeysi va appointment booking system sifatida qulay oqimi bilan farq qiladi.</p>
+                <p style="margin-bottom:14px;">doccom uz loyihasi klinika yoki shaxsiy qabul uchun doctor search uzbekistan ehtiyojiga javob beradi. Kardiolog, nevrolog, pediatr va boshqa yo'nalishlar bo'yicha mutaxassislarni ko'rish, profil sahifalarini taqqoslash va online navbat olish imkoniyati mavjud. Foydalanuvchi ism va familiya bilan ro'yxatdan o'tadi, so'ng clinic booking system ichida o'ziga mos vaqtni tanlaydi. Bu esa tibbiy xizmatga tez yetib borish, kutish vaqtini kamaytirish va shifokor bilan aloqani aniqroq rejalashtirishga yordam beradi.</p>
+                <p style="margin-bottom:14px;">Abdulbosit Shuhratov project sifatida ishlab chiqilgan doccom healthcare web app uz segmentida foydali va amaliy yechim taklif qiladi. Platforma Google uchun SEO optimizatsiya qilingan title, meta description, Open Graph va Twitter Card bilan jihozlanib, organik trafik jalb qilishga xizmat qiladi. Shu sababli doccom nafaqat online klinika navbati olish vositasi, balki foydalanuvchi ishonchini oshiradigan medical booking website hamdir.</p>
+                <p>Bugun doccom orqali shifokorlar ro'yxatini ko'ring, eng mos mutaxassisni tanlang va doctor profile booking jarayonini boshlang. Agar siz tezkor, sodda va professional doctor booking platform izlayotgan bo'lsangiz, doccom uz siz uchun mos yechim bo'ladi.</p>
+            </div>
+        </section>
+    </div>
+</section>
+{% endblock %}

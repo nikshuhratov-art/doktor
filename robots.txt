@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://doctoraybolit0770.pythonanywhere.com/sitemap.xml
+Sitemap: https://doccom.pythonanywhere.com/sitemap.xml

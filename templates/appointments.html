@@ -1,7 +1,6 @@
 {% extends 'base.html' %}
-{% block title %}Uchrashuvlar{% endblock %}
 {% block page_title %}Uchrashuvlar{% endblock %}
-{% block page_subtitle %}Barcha uchrashuvlar ro'yxati{% endblock %}
+{% block page_subtitle %}Barcha band qilingan uchrashuvlar ro'yxati{% endblock %}
 {% block content %}
 <div class="card">
     <div class="card-header">
@@ -28,12 +27,7 @@
                     <tr>
                         <td style="color:var(--text-muted);font-size:12px;">{{ a.id }}</td>
                         {% if session.get('role') != 'user' %}
-                        <td>
-                            <div style="display:flex;align-items:center;gap:10px;">
-                                <div style="width:30px;height:30px;background:var(--primary-light);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:700;font-size:12px;">{{ a.patient_name[0] }}</div>
-                                {{ a.patient_name }}
-                            </div>
-                        </td>
+                        <td>{{ a.patient_name }}</td>
                         {% endif %}
                         {% if session.get('role') != 'doctor' %}
                         <td style="font-weight:500;">{{ a.doctor_name }}</td>
@@ -41,28 +35,30 @@
                         <td style="font-size:13px;color:var(--text-muted);">{{ a.time }}</td>
                         <td>
                             <span class="badge badge-{{ a.status }}">
-                                {% if a.status=='pending' %}Kutmoqda{% elif a.status=='confirmed' %}Tasdiqlangan{% elif a.status=='cancelled' %}Bekor{% else %}Bajarildi{% endif %}
+                                {% if a.status == 'pending' %}Kutmoqda{% elif a.status == 'confirmed' %}Tasdiqlangan{% elif a.status == 'cancelled' %}Bekor qilingan{% else %}Bajarildi{% endif %}
                             </span>
                         </td>
                         {% if session.get('role') in ['admin','doctor'] %}
                         <td>
                             <form method="POST" action="{{ url_for('update_appointment', appt_id=a.id) }}" style="display:inline-flex;gap:4px;">
-                                <select name="status" style="padding:4px 8px;border:1px solid var(--border);border-radius:6px;font-size:12px;font-family:inherit;outline:none;">
+                                <select name="status" class="form-control" style="padding:6px 10px; font-size:12px; min-width:120px;">
                                     <option value="pending">Kutmoqda</option>
                                     <option value="confirmed">Tasdiqlash</option>
-                                    <option value="cancelled">Bekor</option>
+                                    <option value="cancelled">Bekor qilish</option>
                                     <option value="completed">Bajarildi</option>
                                 </select>
-                                <button type="submit" class="btn btn-primary btn-sm">✓</button>
+                                <button type="submit" class="btn btn-primary btn-sm">Saqlash</button>
                             </form>
                         </td>
                         {% endif %}
                     </tr>
                     {% else %}
-                    <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:40px;">
-                        <i class="fa fa-calendar-times" style="font-size:32px;display:block;margin-bottom:10px;opacity:.4;"></i>
-                        Uchrashuvlar yo'q
-                    </td></tr>
+                    <tr>
+                        <td colspan="6" style="text-align:center;color:var(--text-muted);padding:40px;">
+                            <i class="fa fa-calendar-times" style="font-size:32px;display:block;margin-bottom:10px;opacity:.4;"></i>
+                            Uchrashuvlar yo'q
+                        </td>
+                    </tr>
                     {% endfor %}
                 </tbody>
             </table>

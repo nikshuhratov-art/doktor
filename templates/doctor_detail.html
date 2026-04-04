@@ -1,10 +1,8 @@
 {% extends 'base.html' %}
-{% block title %}{{ doctor.full_name }}{% endblock %}
 {% block page_title %}Shifokor profili{% endblock %}
-{% block page_subtitle %}Batafsil ma'lumot{% endblock %}
+{% block page_subtitle %}{{ doctor.full_name }} haqida batafsil ma'lumot{% endblock %}
 {% block content %}
-<div style="display:grid;grid-template-columns:320px 1fr;gap:24px;">
-    <!-- LEFT -->
+<div style="display:grid;grid-template-columns:minmax(280px,320px) 1fr;gap:24px;">
     <div>
         <div class="card" style="margin-bottom:16px;">
             <div class="card-body" style="text-align:center;">
@@ -17,12 +15,14 @@
                         <div style="font-size:11px;color:var(--text-muted);">Yil tajriba</div>
                     </div>
                     <div style="background:var(--surface2);border-radius:10px;padding:12px;">
-                        <div style="font-size:22px;font-weight:700;color:var(--accent);">★ 4.8</div>
+                        <div style="font-size:22px;font-weight:700;color:var(--accent);">4.8</div>
                         <div style="font-size:11px;color:var(--text-muted);">Reyting</div>
                     </div>
                 </div>
                 {% if session.get('role') == 'user' %}
                 <a href="{{ url_for('book_appointment', doctor_id=doctor.id) }}" class="btn btn-primary" style="width:100%;justify-content:center;"><i class="fa fa-calendar-plus"></i> Navbat olish</a>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-primary" style="width:100%;justify-content:center;"><i class="fa fa-sign-in-alt"></i> Kirib navbat oling</a>
                 {% endif %}
             </div>
         </div>
@@ -42,12 +42,11 @@
         </div>
     </div>
 
-    <!-- RIGHT -->
     <div>
         <div class="card" style="margin-bottom:16px;">
             <div class="card-header"><span class="card-title"><i class="fa fa-file-medical-alt" style="color:var(--primary)"></i> Haqida</span></div>
             <div class="card-body">
-                <p style="font-size:15px;line-height:1.7;color:var(--text);">{{ doctor.bio or doctor.description or 'Ma\'lumot kiritilmagan.' }}</p>
+                <p style="font-size:15px;line-height:1.8;color:var(--text);">{{ doctor.bio or doctor.description or 'Ma\'lumot kiritilmagan.' }}</p>
             </div>
         </div>
 
@@ -59,7 +58,7 @@
                     {% for s in schedules %}
                     <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:12px;">
                         <div style="font-weight:600;font-size:14px;margin-bottom:4px;">{{ s.day_of_week }}</div>
-                        <div style="font-size:13px;color:var(--primary);"><i class="fa fa-clock"></i> {{ s.start_time }} — {{ s.end_time }}</div>
+                        <div style="font-size:13px;color:var(--primary);"><i class="fa fa-clock"></i> {{ s.start_time }} - {{ s.end_time }}</div>
                     </div>
                     {% endfor %}
                 </div>

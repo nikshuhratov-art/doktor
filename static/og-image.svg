@@ -1,0 +1,20 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" rx="32" fill="#F4F8FF"/>
+  <rect x="42" y="42" width="1116" height="546" rx="28" fill="url(#paint0_linear)"/>
+  <circle cx="950" cy="164" r="120" fill="white" fill-opacity="0.12"/>
+  <circle cx="1052" cy="454" r="164" fill="white" fill-opacity="0.08"/>
+  <rect x="96" y="104" width="88" height="88" rx="24" fill="white" fill-opacity="0.18"/>
+  <path d="M139.5 122L144.949 138.771H162.582L148.317 149.128L153.766 165.898L139.5 155.541L125.234 165.898L130.683 149.128L116.418 138.771H134.051L139.5 122Z" fill="white"/>
+  <text x="96" y="270" fill="white" font-family="Arial, sans-serif" font-size="68" font-weight="700">doccom</text>
+  <text x="96" y="336" fill="#D9F7FF" font-family="Arial, sans-serif" font-size="30" font-weight="600">Doctor appointment Uzbekistan</text>
+  <text x="96" y="396" fill="white" font-family="Arial, sans-serif" font-size="28">Shifokorlarni toping, profillarni ko'ring</text>
+  <text x="96" y="438" fill="white" font-family="Arial, sans-serif" font-size="28">va online appointment booking qiling.</text>
+  <rect x="96" y="488" width="320" height="64" rx="18" fill="white" fill-opacity="0.16"/>
+  <text x="126" y="530" fill="white" font-family="Arial, sans-serif" font-size="28" font-weight="700">doccom.pythonanywhere.com</text>
+  <defs>
+    <linearGradient id="paint0_linear" x1="98" y1="52" x2="1117" y2="574" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A6CFF"/>
+      <stop offset="1" stop-color="#00D4AA"/>
+    </linearGradient>
+  </defs>
+</svg>
